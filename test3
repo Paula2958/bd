@@ -1,0 +1,10 @@
+$env:NODE_ID = "node-1"
+$env:WORKER_ID = "control-1"
+$env:CONTROL_PORT = "7004"
+$env:CONTROL_ADVERTISE_ADDRESS = "10.22.146.85"
+$env:CONSUL_URL = "http://10.22.146.85:8500"
+$env:ACTIVEMQ_URL = "tcp://10.22.146.85:61616"
+$env:CONTROL_SEARCH_SERVICE = "search-service-a"
+$env:CONTROL_STATE_PREFIX = "mindsweeper/lab/a/books"
+
+java -jar control-module/target/control-module.jar
