@@ -1,0 +1,18 @@
+while ($true) {
+    $time = Get-Date -Format "HH:mm:ss"
+    $code = curl.exe --max-time 5 -s -o NUL -w "%{http_code}" "http://localhost:8081/search?q=love"
+    Write-Host "$time HTTP $code"
+    Start-Sleep -Seconds 1
+}
+
+curl.exe -X POST http://10.22.146.85:7004/process/3001
+curl.exe -X POST http://10.22.146.85:7004/process/3002
+curl.exe -X POST http://10.22.146.85:7004/process/3003
+
+curl.exe http://10.22.146.85:7004/state/3001
+curl.exe http://10.22.146.85:7004/state/3002
+curl.exe http://10.22.146.85:7004/state/3003
+
+curl.exe -i http://10.22.146.84:7003/books/3001
+curl.exe -i http://10.22.146.84:7003/books/3002
+curl.exe -i http://10.22.146.84:7003/books/3003
