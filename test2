@@ -1,0 +1,18 @@
+$env:NODE_ID = "node-1"
+$env:WORKER_ID = "search-1"
+$env:WORKER_ROLE = "search"
+
+$env:SEARCH_ARCHITECTURE = "local"
+$env:SEARCH_PORT = "7003"
+$env:SEARCH_INSTANCE_ID = "search-a-1"
+$env:SEARCH_ADVERTISE_HOST = "10.22.146.85"
+
+$env:DATAMART_PATH = "$PWD\book_datamart"
+$env:SEARCH_REFRESH_SECONDS = "10"
+
+$env:CONSUL_ENABLED = "true"
+$env:CONSUL_REQUIRED = "true"
+$env:CONSUL_HTTP_ADDR = "http://10.22.146.85:8500"
+$env:CONSUL_SERVICE_NAME = "search-service-a"
+
+java -jar search-service/target/search-service.jar
