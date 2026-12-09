@@ -1,0 +1,27 @@
+cd C:\Mindsweeper\stage_3-main
+
+$env:NODE_ID = "node-1"
+$env:WORKER_ID = "search-b-1"
+$env:WORKER_ROLE = "search"
+
+$env:SEARCH_ARCHITECTURE = "hazelcast"
+$env:SEARCH_PORT = "7006"
+$env:SEARCH_INSTANCE_ID = "search-b-1"
+$env:SEARCH_ADVERTISE_HOST = "10.22.146.85"
+$env:SEARCH_REFRESH_SECONDS = "10"
+$env:DATAMART_PATH = "$PWD\book_datamart"
+
+$env:HAZELCAST_CLUSTER_NAME = "mindsweeper-search-b"
+$env:HAZELCAST_PORT = "5701"
+$env:HAZELCAST_BIND_ADDRESS = "10.22.146.85"
+$env:HAZELCAST_MEMBERS = "10.22.146.85:5701,10.22.146.84:5701,10.22.146.82:5701"
+$env:HAZELCAST_BACKUP_COUNT = "1"
+$env:HAZELCAST_MIN_MEMBERS = "2"
+$env:HAZELCAST_PUBLISHER = "true"
+
+$env:CONSUL_ENABLED = "true"
+$env:CONSUL_REQUIRED = "true"
+$env:CONSUL_HTTP_ADDR = "http://10.22.146.85:8500"
+$env:CONSUL_SERVICE_NAME = "search-service-b"
+
+java -jar .\search-service\target\search-service.jar
