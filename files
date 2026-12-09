@@ -1,0 +1,12 @@
+Get-NetTCPConnection -LocalPort 7003 -State Listen | Select-Object OwningProcess
+
+Get-CimInstance Win32_Process -Filter "ProcessId=12345" | Select-Object CommandLine
+
+Stop-Process -Id 12345
+
+cd C:\Mindsweeper\stage_3-main
+
+java -jar .\search-service\target\search-service.jar
+
+curl.exe -i http://localhost:7003/health/ready
+
