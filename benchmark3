@@ -1,0 +1,13 @@
+2026-12-09T15:16:37.782Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/3002
+2026-12-09T15:16:37.783Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/mindsweeper/lab/a/books/3003?consistent from=10.22.146.84:55845 latency="709.7µs"
+2026-12-09T15:16:37.783Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/3003
+2026-12-09T15:16:37.783Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/3003
+2026-12-09T15:16:37.784Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/mindsweeper/lab/a/books/3011?consistent from=10.22.146.84:55845 latency=0s
+2026-12-09T15:16:37.785Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/3011
+2026-12-09T15:16:37.785Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/3011
+2026-12-09T15:16:37.786Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/mindsweeper/lab/a/books/3012?consistent from=10.22.146.84:55845 latency="760.6µs"
+2026-12-09T15:16:37.786Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/3012
+2026-12-09T15:16:37.786Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/3012
+2026-12-09T15:16:37.787Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/mindsweeper/lab/a/books/3013?consistent from=10.22.146.84:55845 latency=0s
+2026-12-09T15:16:37.787Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/3013
+2026-12-09T15:16:37.787Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/3013
