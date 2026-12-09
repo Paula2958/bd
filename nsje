@@ -1,0 +1,22 @@
+foreach ($q in @("love", "life", "family", "world", "time")) {
+    $a = curl.exe -s "http://localhost:8081/search?q=$q"
+    $b = curl.exe -s "http://localhost:8082/search?q=$q"
+
+    Write-Host "`nQUERY: $q" -ForegroundColor Cyan
+    Write-Host "ARCHITECTURE A:"
+    Write-Host $a
+    Write-Host "ARCHITECTURE B:"
+    Write-Host $b
+}
+
+
+while ($true) {
+    $time = Get-Date -Format "HH:mm:ss"
+    $code = curl.exe --max-time 5 -s -o NUL -w "%{http_code}" "http://localhost:8082/search?q=love"
+    Write-Host "$time HTTP $code"
+    Start-Sleep -Seconds 1
+}
+
+curl.exe http://10.22.146.85:7006/status
+curl.exe http://10.22.146.82:7006/status
+
