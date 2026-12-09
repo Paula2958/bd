@@ -1,0 +1,31 @@
+cd C:\Mindsweeper\stage_3-main\search-service\deploy\consul-template
+
+@'
+consul {
+  address = "127.0.0.1:8500"
+}
+
+template {
+  source = "../nginx/search-upstream-b.conf.ctmpl"
+  destination = "../nginx/generated/search-upstream-b.conf"
+
+  exec {
+    command = ["C:/Mindsweeper/nginx-1.31.10/nginx.exe", "-p", "C:/Mindsweeper/nginx-1.31.10/", "-s", "reload"]
+  }
+}
+'@ | Set-Content consul-template-b.hcl -Encoding ASCII
+
+& "C:\Mindsweeper\consul-template_0.43.1_windows_amd64\consul-template.exe" "-config=consul-template-b.hcl"
+
+
+cd C:\Mindsweeper\nginx-1.31.10
+
+.\nginx.exe -t
+
+if ($LASTEXITCODE -eq 0) {
+    .\nginx.exe -s reload
+}
+
+curl.exe -i "http://localhost:8081/search?q=love"
+
+curl.exe -i "http://localhost:8082/search?q=love"
