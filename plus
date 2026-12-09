@@ -1,0 +1,8 @@
+curl.exe http://10.22.146.85:7006/status
+curl.exe http://10.22.146.84:7006/status
+curl.exe http://10.22.146.82:7006/status
+
+curl.exe -i http://10.22.146.85:7006/health/ready
+curl.exe -i http://10.22.146.84:7006/health/ready
+curl.exe -i http://10.22.146.82:7006/health/ready
+
