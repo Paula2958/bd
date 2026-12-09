@@ -1,0 +1,5 @@
+curl.exe "http://localhost:8500/v1/catalog/service/search-service-a"
+
+curl.exe "http://localhost:8500/v1/health/service/search-service-a?passing=true"
+
+Get-Content C:\Mindsweeper\stage_3-main\search-service\deploy\nginx\generated\search-upstream-a.conf -TotalCount 20
