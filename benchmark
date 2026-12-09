@@ -1,0 +1,32 @@
+[SearchRequest] request_id=7d8681be-21d8-43e2-8696-3e7ead3c4a8d instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=10127
+[SearchRequest] request_id=8396bc23-26e4-4064-a6fc-07502f3d68ed instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=12146
+[SearchRequest] request_id=1b63eb2f-57d6-4611-b558-b75cc9908216 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11251
+[SearchRequest] request_id=ce944f90-96c6-465a-a67c-2ff16e6fafbf instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=15112
+[SearchRequest] request_id=b2ff7b2d-e495-4254-8120-64b83b989727 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=10496
+[SearchRequest] request_id=14f57e62-edf7-4362-a966-32c5047fc9e3 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=174061
+[SearchRequest] request_id=4b1426d9-7567-432a-8648-9d48944ee3ec instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=10959
+[SearchRequest] request_id=38a3860d-54bd-4cea-85d2-203c2f04792b instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11246
+[SearchRequest] request_id=960b942b-861c-47b7-9301-0208a1b05cc5 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11705
+[SearchRequest] request_id=fd5dd81f-40d4-47ba-995f-b2d4d5d8bb6b instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11492
+[SearchRequest] request_id=f2b5065b-142d-440c-9342-1c1411d7209e instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=10764
+[SearchRequest] request_id=16f42e84-a44d-42f0-8471-6f3733ac5d17 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11030
+[SearchRequest] request_id=0e8c8da6-a078-45a5-937b-1c20d16c0d7c instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11104
+[SearchRequest] request_id=a3cd94cc-ff40-4fd8-8aca-43d0bc0aa7d2 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=10597
+[SearchRequest] request_id=9cd27e15-e225-47ac-88e0-a0864b8d23af instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11116
+[SearchRequest] request_id=19f90a7c-17cd-452e-8e13-c0d3c2841dad instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11229
+[SearchRequest] request_id=f5a88d22-4b3a-4676-9f66-af267de13b13 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=16782
+[SearchRequest] request_id=8a1cf859-dfed-41da-9ba4-8ef7366c0704 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11972
+[SearchRequest] request_id=ab122131-b431-4111-bf5f-7e812ed93a22 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=10781
+[SearchRequest] request_id=4acade03-b0eb-4c20-b113-ac2c98e4f305 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=9790
+
+
+
+
+
+
+
+
+
+
+
+
