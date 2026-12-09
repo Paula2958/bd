@@ -1,0 +1,5 @@
+cd C:\Mindsweeper\stage_3-main\search-service\deploy\consul-template
+
+C:\Mindsweeper\consul-template\consul-template.exe -config=consul-template-a.hcl -once
+
+Get-Content ..\nginx\generated\search-upstream-a.conf
