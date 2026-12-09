@@ -1,0 +1,5 @@
+curl.exe "http://localhost:8500/v1/catalog/services"
+
+curl.exe "http://localhost:8500/v1/health/service/search-service-a?passing=true"
+
+curl.exe -i http://localhost:7003/health/ready
