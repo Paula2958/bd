@@ -1,0 +1,15 @@
+$services = Invoke-RestMethod "http://localhost:8500/v1/health/service/search-service-a?passing=true"
+$services.Count
+
+cd C:\Mindsweeper\stage_3-main\search-service\deploy\consul-template
+
+& "C:\Mindsweeper\consul-template_0.43.1_windows_amd64\consul-template.exe" "-config=consul-template-a.hcl" -once
+
+Get-Content ..\nginx\generated\search-upstream-a.conf -TotalCount 15
+
+cd C:\Mindsweeper\nginx-1.31.10
+.\nginx.exe -t
+
+.\nginx.exe -s reload
+
+curl.exe -i "http://localhost:8081/search?q=love"
