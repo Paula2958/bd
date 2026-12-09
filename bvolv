@@ -1,0 +1,52 @@
+cd C:\Mindsweeper\stage_3-main\search-service\deploy\consul-template
+
+notepad consul-template-b.hcl
+
+consul {
+  address = "127.0.0.1:8500"
+
+  retry {
+    enabled  = true
+    attempts = 12
+    backoff  = "250ms"
+  }
+}
+
+template {
+  source      = "../nginx/search-upstream-b.conf.ctmpl"
+  destination = "../nginx/generated/search-upstream-b.conf"
+  perms       = 0644
+
+  command = "C:/Mindsweeper/nginx-1.31.10/nginx.exe -p C:/Mindsweeper/nginx-1.31.10/ -s reload"
+}
+
+& "C:\Mindsweeper\consul-template_0.43.1_windows_amd64\consul-template.exe" "-config=consul-template-b.hcl"
+
+cd C:\Mindsweeper\nginx-1.31.10
+notepad conf\nginx.conf
+
+worker_processes 1;
+
+events {
+    worker_connections 1024;
+}
+
+http {
+    include mime.types;
+    default_type application/octet-stream;
+
+    sendfile on;
+    keepalive_timeout 65;
+
+    include C:/Mindsweeper/stage_3-main/search-service/deploy/nginx/generated/search-upstream-a.conf;
+    include C:/Mindsweeper/stage_3-main/search-service/deploy/nginx/generated/search-upstream-b.conf;
+}
+
+.\nginx.exe -t
+
+
+.\nginx.exe -s reload
+
+curl.exe -i "http://localhost:8081/search?q=love"
+
+curl.exe -i "http://localhost:8082/search?q=love"
