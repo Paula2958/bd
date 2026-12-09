@@ -1,0 +1,162 @@
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+[pool-1-thread-1] WARN com.mindsweeper.control.DistributedPipelineCoordinator - Retry limit reached: book=3002, attempts=3
+
+
+location = /search {
+        proxy_pass http://search_backends_a;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Request-ID $request_id;
+        proxy_connect_timeout 2s;
+        proxy_read_timeout 30s;
+        proxy_next_upstream error timeout http_502 http_503 http_504;
+    }
+
+    location = /search/filters {
+        proxy_pass http://search_backends_a;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Request-ID $request_id;
+        proxy_connect_timeout 2s;
+        proxy_read_timeout 15s;
+    }
+
+    location ^~ /books/ {
+        proxy_pass http://search_backends_a;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Request-ID $request_id;
+        proxy_connect_timeout 2s;
+        proxy_read_timeout 15s;
+    }
+
+    location / {
+        return 404;
+    }
+}
+PS C:\Mindsweeper\stage_3-main\search-service\deploy\consul-template>
+
+
+026-12-09T15:19:20.692Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/1342
+2026-12-09T15:19:20.692Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/1342
+2026-12-09T15:19:20.693Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/mindsweeper/lab/a/books/3001?consistent from=10.22.146.84:62646 latency=0s
+2026-12-09T15:19:20.693Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/3001
+2026-12-09T15:19:20.693Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/3001
+2026-12-09T15:19:20.693Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/mindsweeper/lab/a/books/1342?consistent from=10.22.146.84:55845 latency=0s
+2026-12-09T15:19:20.693Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/1342
+2026-12-09T15:19:20.693Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/1342
+2026-12-09T15:19:20.694Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/mindsweeper/lab/a/books/3001?consistent from=10.22.146.84:62646 latency="534.1µs"
+2026-12-09T15:19:20.694Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/3001
+2026-12-09T15:19:20.694Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/3001
+2026-12-09T15:19:20.694Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/mindsweeper/lab/a/books/3002?consistent from=10.22.146.84:62647 latency=0s
+2026-12-09T15:19:20.694Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/3002
+2026-12-09T15:19:20.694Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/3002
+2026-12-09T15:19:20.695Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/mindsweeper/lab/a/books/3002?consistent from=10.22.146.84:62646 latency="553µs"
+2026-12-09T15:19:20.695Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/3002
+2026-12-09T15:19:20.695Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/3002
+2026-12-09T15:19:20.695Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/mindsweeper/lab/a/books/3002?consistent from=10.22.146.84:55845 latency=0s
+2026-12-09T15:19:20.695Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/3002
+2026-12-09T15:19:20.695Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/3002
+2026-12-09T15:19:20.696Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/mindsweeper/lab/a/books/3003?consistent from=10.22.146.84:62646 latency="458.5µs"
+2026-12-09T15:19:20.696Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/mindsweeper/lab/a/books/3003?consistent from=10.22.146.84:62647 latency=0s
+2026-12-09T15:19:20.696Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/3003
+2026-12-09T15:19:20.696Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/3003
+2026-12-09T15:19:20.696Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/3003
+2026-12-09T15:19:20.696Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/3003
+2026-12-09T15:19:20.697Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/mindsweeper/lab/a/books/3011?consistent from=10.22.146.84:62647 latency="727.3µs"
+2026-12-09T15:19:20.697Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/3011
+2026-12-09T15:19:20.697Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/3011
+2026-12-09T15:19:20.697Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/mindsweeper/lab/a/books/3011?consistent from=10.22.146.84:55845 latency="727.3µs"
+2026-12-09T15:19:20.697Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/3011
+2026-12-09T15:19:20.697Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/3011
+2026-12-09T15:19:20.698Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/mindsweeper/lab/a/books/3012?consistent from=10.22.146.84:62647 latency=0s
+2026-12-09T15:19:20.698Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/3012
+2026-12-09T15:19:20.698Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/mindsweeper/lab/a/books/3012?consistent from=10.22.146.84:62646 latency=0s
+2026-12-09T15:19:20.699Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/3012
+2026-12-09T15:19:20.699Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/3012
+2026-12-09T15:19:20.698Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/3012
+2026-12-09T15:19:20.700Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/mindsweeper/lab/a/books/3013?consistent from=10.22.146.84:62647 latency="374.4µs"
+2026-12-09T15:19:20.700Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/3013
+2026-12-09T15:19:20.700Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/3013
+2026-12-09T15:19:20.700Z [DEBUG] agent.http: Request finished: method=GET url=/v1/kv/mindsweeper/lab/a/books/3013?consistent from=10.22.146.84:55845 latency=0s
+2026-12-09T15:19:20.700Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/kv/mindsweeper/lab/a/books/3013
+2026-12-09T15:19:20.700Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/kv/mindsweeper/lab/a/books/3013
+2026-12-09T15:19:20.705Z [DEBUG] agent: Check status updated: check=service:search-service-a-search-a-2 status=passing
+2026-12-09T15:19:20.726Z [DEBUG] agent: Check status updated: check=service:search-service-b-search-b-3 status=passing
+2026-12-09T15:19:20.784Z [DEBUG] agent: Check status updated: check=service:search-service-b-search-b-2 status=passing
+2026-12-09T15:19:23.625Z [DEBUG] agent: Check status updated: check=service:indexing-3 status=passing
+2026-12-09T15:19:24.358Z [DEBUG] agent.http: Request finished: method=GET url="/v1/health/service/indexing?passing=true&consistent" from=10.22.146.82:59473 latency=0s
+2026-12-09T15:19:24.358Z [DEBUG] agent: warning: request content-type is not supported: request-path=/v1/health/service/indexing
+2026-12-09T15:19:24.358Z [DEBUG] agent: warning: response content-type header not explicitly set.: request-path=/v1/health/service/indexing
+2026-12-09T15:19:24.410Z [DEBUG] agent: Check status updated: check=service:indexing-2 status=passing
+2026-12-09T15:19:24.863Z [DEBUG] agent: Check status updated: check=service:indexing-1 status=passing
+
+
+
+SearchRequest] request_id=af3b0ade-bd41-4932-8627-957bcc123d28 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11661
+[SearchRequest] request_id=7d8681be-21d8-43e2-8696-3e7ead3c4a8d instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=10127
+[SearchRequest] request_id=8396bc23-26e4-4064-a6fc-07502f3d68ed instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=12146
+[SearchRequest] request_id=1b63eb2f-57d6-4611-b558-b75cc9908216 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11251
+[SearchRequest] request_id=ce944f90-96c6-465a-a67c-2ff16e6fafbf instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=15112
+[SearchRequest] request_id=b2ff7b2d-e495-4254-8120-64b83b989727 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=10496
+[SearchRequest] request_id=14f57e62-edf7-4362-a966-32c5047fc9e3 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=174061
+[SearchRequest] request_id=4b1426d9-7567-432a-8648-9d48944ee3ec instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=10959
+[SearchRequest] request_id=38a3860d-54bd-4cea-85d2-203c2f04792b instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11246
+[SearchRequest] request_id=960b942b-861c-47b7-9301-0208a1b05cc5 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11705
+[SearchRequest] request_id=fd5dd81f-40d4-47ba-995f-b2d4d5d8bb6b instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11492
+[SearchRequest] request_id=f2b5065b-142d-440c-9342-1c1411d7209e instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=10764
+[SearchRequest] request_id=16f42e84-a44d-42f0-8471-6f3733ac5d17 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11030
+[SearchRequest] request_id=0e8c8da6-a078-45a5-937b-1c20d16c0d7c instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11104
+[SearchRequest] request_id=a3cd94cc-ff40-4fd8-8aca-43d0bc0aa7d2 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=10597
+[SearchRequest] request_id=9cd27e15-e225-47ac-88e0-a0864b8d23af instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11116
+[SearchRequest] request_id=19f90a7c-17cd-452e-8e13-c0d3c2841dad instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11229
+[SearchRequest] request_id=f5a88d22-4b3a-4676-9f66-af267de13b13 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=16782
+[SearchRequest] request_id=8a1cf859-dfed-41da-9ba4-8ef7366c0704 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=11972
+[SearchRequest] request_id=ab122131-b431-4111-bf5f-7e812ed93a22 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=10781
+[SearchRequest] request_id=4acade03-b0eb-4c20-b113-ac2c98e4f305 instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=9790
+[SearchRequest] request_id=b2127caf-582e-44ca-8e86-3817f3a683ef instance=search-b-1 worker=search-b-1 node=node-1 path=/health/ready elapsed_us=10073
+
+
+
+
+
+
+
+
+
+
+
+
+
