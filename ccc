@@ -1,0 +1,1 @@
+& "C:\Mindsweeper\consul-template\consul-template.exe" -config="consul-template-a.hcl" -once
