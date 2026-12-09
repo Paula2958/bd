@@ -1,0 +1,21 @@
+$env:NODE_ID = "node-1"
+$env:WORKER_ID = "ingestion-1"
+$env:WORKER_ROLE = "ingestion"
+$env:INGESTION_PORT = "7001"
+$env:INGESTION_ADVERTISE_HOST = "10.22.146.85"
+$env:INGESTION_PUBLIC_URL = "http://10.22.146.85:7001"
+
+$env:ACTIVEMQ_ENABLED = "true"
+$env:ACTIVEMQ_URL = "tcp://10.22.146.85:61616"
+$env:ACTIVEMQ_REQUIRED_FOR_READY = "true"
+
+$env:CONSUL_ENABLED = "true"
+$env:CONSUL_REQUIRED = "true"
+$env:CONSUL_URL = "http://10.22.146.85:8500"
+$env:CONSUL_SERVICE_NAME = "ingestion"
+$env:CONSUL_SERVICE_ID = "ingestion-1"
+
+$env:PEER_INGESTION_URLS = "http://10.22.146.84:7001,http://10.22.146.82:7001"
+$env:DATALAKE_PATH = "$PWD\book_datalake"
+
+java -jar ingestion-service/target/ingestion-service.jar
