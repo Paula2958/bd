@@ -1,0 +1,8 @@
+curl.exe -i http://10.22.146.84:7003/books/3001
+curl.exe -i http://10.22.146.84:7003/books/3002
+curl.exe -i http://10.22.146.84:7003/books/3003
+
+$services = Invoke-RestMethod "http://localhost:8500/v1/health/service/search-service-a?passing=true"
+$services.Count
+
+curl.exe -i "http://localhost:8081/search?q=love"
