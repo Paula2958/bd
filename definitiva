@@ -1,0 +1,112 @@
+$root = "C:\Mindsweeper\stage_3-main"
+$ct = "C:\Mindsweeper\consul-template_0.43.1_windows_amd64\consul-template.exe"
+$nginx = "C:\Mindsweeper\nginx-1.31.10"
+$deploy = "$root\search-service\deploy"
+$ctDir = "$deploy\consul-template"
+
+# 1. Comprobar archivos necesarios
+$required = @(
+    $ct,
+    "$nginx\nginx.exe",
+    "$deploy\nginx\search-upstream-b.conf.ctmpl",
+    "$deploy\nginx\generated\search-upstream-a.conf"
+)
+
+foreach ($path in $required) {
+    if (!(Test-Path $path)) {
+        throw "No se encuentra: $path"
+    }
+}
+
+# 2. Configurar Consul Template B
+Set-Location $ctDir
+
+@'
+consul {
+  address = "127.0.0.1:8500"
+
+  retry {
+    enabled  = true
+    attempts = 12
+    backoff  = "250ms"
+  }
+}
+
+template {
+  source      = "../nginx/search-upstream-b.conf.ctmpl"
+  destination = "../nginx/generated/search-upstream-b.conf"
+  perms       = 0644
+
+  command = "C:/Mindsweeper/nginx-1.31.10/nginx.exe -p C:/Mindsweeper/nginx-1.31.10/ -s reload"
+}
+'@ | Set-Content consul-template-b.hcl -Encoding ASCII
+
+# 3. Generar configuracion B
+& $ct "-config=consul-template-b.hcl" -once
+
+if ($LASTEXITCODE -ne 0) {
+    throw "Error generando la configuracion B"
+}
+
+# 4. Comprobar servidores registrados
+Write-Host "`nSERVIDORES SEARCH B" -ForegroundColor Cyan
+
+$services = Invoke-RestMethod "http://localhost:8500/v1/health/service/search-service-b?passing=true"
+
+Write-Host "Instancias saludables: $($services.Count)"
+
+if ($services.Count -ne 3) {
+    throw "Search B no tiene tres instancias saludables"
+}
+
+Get-Content "$deploy\nginx\generated\search-upstream-b.conf"
+
+# 5. Configurar Nginx para A y B
+Set-Location $nginx
+
+Copy-Item conf\nginx.conf conf\nginx.conf.backup -Force
+
+@'
+worker_processes 1;
+
+events {
+    worker_connections 1024;
+}
+
+http {
+    include mime.types;
+    default_type application/octet-stream;
+
+    sendfile on;
+    keepalive_timeout 65;
+
+    include C:/Mindsweeper/stage_3-main/search-service/deploy/nginx/generated/search-upstream-a.conf;
+    include C:/Mindsweeper/stage_3-main/search-service/deploy/nginx/generated/search-upstream-b.conf;
+}
+'@ | Set-Content conf\nginx.conf -Encoding ASCII
+
+# 6. Validar Nginx
+.\nginx.exe -t
+
+if ($LASTEXITCODE -ne 0) {
+    Copy-Item conf\nginx.conf.backup conf\nginx.conf -Force
+    throw "Configuracion incorrecta. Restaurada la anterior."
+}
+
+# 7. Recargar Nginx
+.\nginx.exe -s reload
+
+# 8. Arrancar Consul Template B permanentemente
+Start-Process powershell.exe -WorkingDirectory $ctDir -ArgumentList "-NoExit", "-Command", "& '$ct' '-config=consul-template-b.hcl'"
+
+Start-Sleep -Seconds 5
+
+# 9. Probar Arquitectura A
+Write-Host "`nARQUITECTURA A" -ForegroundColor Green
+
+curl.exe -i "http://localhost:8081/search?q=love"
+
+# 10. Probar Arquitectura B
+Write-Host "`nARQUITECTURA B" -ForegroundColor Cyan
+
+curl.exe -i "http://localhost:8082/search?q=love"
