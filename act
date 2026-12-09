@@ -1,0 +1,31 @@
+Get-ChildItem C:\Mindsweeper -Recurse -Filter nginx.exe | Select-Object FullName
+
+cd C:\Mindsweeper\nginx
+
+notepad conf\nginx.conf
+
+worker_processes 1;
+
+events {
+    worker_connections 1024;
+}
+
+http {
+    include mime.types;
+    default_type application/octet-stream;
+
+    sendfile on;
+    keepalive_timeout 65;
+
+    include C:/Mindsweeper/stage_3-main/search-service/deploy/nginx/generated/search-upstream-a.conf;
+}
+
+
+.\nginx.exe -t
+
+
+Start-Process .\nginx.exe
+
+
+
+curl.exe -i "http://localhost:8081/search?q=love"
