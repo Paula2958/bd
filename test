@@ -1,0 +1,21 @@
+$env:NODE_ID = "node-1"
+$env:WORKER_ID = "indexing-1"
+$env:WORKER_ROLE = "indexing"
+
+$env:INDEXING_PORT = "7002"
+$env:DATALAKE_PATH = "$PWD\book_datalake"
+$env:DATAMART_PATH = "$PWD\book_datamart"
+
+$env:ACTIVEMQ_ENABLED = "true"
+$env:ACTIVEMQ_URL = "tcp://10.22.146.85:61616"
+
+$env:CONSUL_ENABLED = "true"
+$env:CONSUL_URL = "http://10.22.146.85:8500"
+$env:CONSUL_SERVICE_NAME = "indexing"
+$env:CONSUL_SERVICE_ID = "indexing-1"
+$env:CONSUL_ADVERTISE_ADDRESS = "10.22.146.85"
+
+$env:INGESTION_BASE_URL = "http://10.22.146.85:7001"
+$env:INDEXING_PEER_URLS = "http://10.22.146.84:7002,http://10.22.146.82:7002"
+
+java -jar indexing-service/target/indexing-service-1.0.0.jar
