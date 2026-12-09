@@ -1,0 +1,3 @@
+Get-ChildItem .\search-service\target\*.jar
+
+java -jar .\search-service\target\search-service.jar
