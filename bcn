@@ -1,0 +1,2 @@
+$services = Invoke-RestMethod "http://localhost:8500/v1/health/service/search-service-b?passing=true"
+$services.Count
